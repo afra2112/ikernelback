@@ -14,9 +14,6 @@ import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 public class SecurityConfig {
 
     @Autowired
-    CustomSuccessHandler customSuccessHandler;
-
-    @Autowired
     UserDetailServiceImplement userDetailServiceImplement;
 
     @Bean
@@ -25,11 +22,19 @@ public class SecurityConfig {
                 .csrf(csrf -> {
                     csrf.disable();
                 })
+                .cors(cors -> {})
                 .authorizeHttpRequests(auth -> {
-                    auth.requestMatchers("/api/public/**").permitAll();
+                    auth.requestMatchers("/api/public/**", "/logout").permitAll();
+                    auth.anyRequest().authenticated();
+                })
+                .logout(logout -> {
+                    logout.logoutUrl("/api/public/logout").permitAll();
+                    logout.invalidateHttpSession(true);
+                    logout.deleteCookies("JSESSIONID");
                 })
                 .build();
     }
+
     @Bean
     public AuthenticationManager authenticationManager(HttpSecurity httpSecurity) throws Exception {
         AuthenticationManagerBuilder authenticationManagerBuilder = httpSecurity.getSharedObject(AuthenticationManagerBuilder.class);

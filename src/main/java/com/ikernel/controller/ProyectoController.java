@@ -1,8 +1,6 @@
 package com.ikernel.controller;
 
-import com.ikernel.dto.ActividadDTO;
 import com.ikernel.dto.ProyectoDTO;
-import com.ikernel.service.ActividadService;
 import com.ikernel.service.ProyectoService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -18,7 +16,7 @@ public class ProyectoController {
     ProyectoService proyectoService;
 
     @GetMapping("/")
-    public ResponseEntity<List<ProyectoDTO>> obtenerTodas() {
+    public ResponseEntity<List<ProyectoDTO>> obtenerTodos() {
         return ResponseEntity.ok(proyectoService.listarProyectos());
     }
 
