@@ -1,5 +1,6 @@
 package com.ikernel.config;
 
+import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -19,13 +20,20 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity) throws Exception {
         return httpSecurity
-                .csrf(csrf -> {
-                    csrf.disable();
-                })
+                .csrf(csrf -> csrf.disable())
                 .cors(cors -> {})
                 .authorizeHttpRequests(auth -> {
-                    auth.requestMatchers("/api/public/**", "/logout").permitAll();
+                    auth.requestMatchers("/api/public/**").permitAll();
                     auth.anyRequest().authenticated();
+                })
+                .formLogin(login ->{
+                    login.loginProcessingUrl("/api/public/login").permitAll();
+                    login.successHandler((request, response, authentication) -> {
+                        response.setStatus(HttpServletResponse.SC_OK);
+                    });
+                    login.failureHandler((request, response, exception) -> {
+                        response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+                    });
                 })
                 .logout(logout -> {
                     logout.logoutUrl("/api/public/logout").permitAll();
@@ -36,14 +44,10 @@ public class SecurityConfig {
     }
 
     @Bean
-    public AuthenticationManager authenticationManager(HttpSecurity httpSecurity) throws Exception {
-        AuthenticationManagerBuilder authenticationManagerBuilder = httpSecurity.getSharedObject(AuthenticationManagerBuilder.class);
-
-        authenticationManagerBuilder
-                .userDetailsService(userDetailServiceImplement)
-                .passwordEncoder(passwordEncoder());
-
-        return authenticationManagerBuilder.build();
+    public AuthenticationManager authenticationManager(HttpSecurity http) throws Exception {
+        AuthenticationManagerBuilder builder = http.getSharedObject(AuthenticationManagerBuilder.class);
+        builder.userDetailsService(userDetailServiceImplement).passwordEncoder(passwordEncoder());
+        return builder.build();
     }
 
     @Bean

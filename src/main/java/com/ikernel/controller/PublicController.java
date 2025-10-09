@@ -2,6 +2,7 @@ package com.ikernel.controller;
 
 import com.ikernel.dto.UsuarioDTO;
 import com.ikernel.entity.Usuario;
+import com.ikernel.service.UsuarioService;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -18,25 +19,10 @@ import org.springframework.web.bind.annotation.*;
 public class PublicController {
 
     @Autowired
-    AuthenticationManager authenticationManager;
+    UsuarioService usuarioService;
 
     @Autowired
     ModelMapper modelMapper;
-
-    @PostMapping("/login")
-    public ResponseEntity<?> login(@RequestParam String username, @RequestParam String password) {
-        try {
-            Authentication authentication = authenticationManager.authenticate(
-                    new UsernamePasswordAuthenticationToken(username, password)
-            );
-
-            SecurityContextHolder.getContext().setAuthentication(authentication);
-            return ResponseEntity.ok("Login exitoso");
-
-        } catch (BadCredentialsException e) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Credenciales inválidas");
-        }
-    }
 
     @GetMapping("/usuario-logueado")
     public ResponseEntity<UsuarioDTO> obtenerUsuarioLogueado(Authentication authentication) {
@@ -44,7 +30,6 @@ public class PublicController {
             System.out.println("se perdio la auth");
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
         }
-        Usuario usuario = (Usuario) authentication.getPrincipal();
-        return ResponseEntity.ok(modelMapper.map(usuario, UsuarioDTO.class));
+        return ResponseEntity.ok(usuarioService.obtenerPorEmail(authentication.getName()));
     }
 }

@@ -30,7 +30,7 @@ public class UsuarioService {
     }
 
     public List<UsuarioDTO> obtenerPorRol(RolesEnum rol){
-        return userRepository.findByRol(rol).stream().map(
+        return userRepository.findByRolAndHabilitadoTrue(rol).stream().map(
                 usuario -> modelMapper.map(usuario, UsuarioDTO.class)).toList();
     }
 }

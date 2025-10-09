@@ -38,6 +38,42 @@ public class IkernelApplication {
 
                usuarioRepository.save(usuario);
            }
+
+           if(usuarioRepository.findByEmail("coordinador@gmail.com").isEmpty()){
+               Usuario usuario = new Usuario();
+
+               usuario.setApellido("agudelo");
+               usuario.setNombre("Felipe");
+               usuario.setFoto("");
+               usuario.setEmail("coordinador@gmail.com");
+               usuario.setDireccion("calle x n x - x");
+               usuario.setEspecialidad("Coordinacion de proyectos");
+               usuario.setHabilitado(true);
+               usuario.setNacimiento(LocalDate.of(2025, 6, 5));
+               usuario.setPassword(passwordEncoder.encode("coordinador1234"));
+               usuario.setProfesion("Coordinador");
+               usuario.setRol(RolesEnum.COORDINADOR);
+
+               usuarioRepository.save(usuario);
+           }
+
+           if(usuarioRepository.findByEmail("lider@gmail.com").isEmpty()){
+               Usuario usuario = new Usuario();
+
+               usuario.setApellido("Lider");
+               usuario.setNombre("Juan");
+               usuario.setFoto("");
+               usuario.setEmail("lider@gmail.com");
+               usuario.setDireccion("calle x n x - x");
+               usuario.setEspecialidad("Lider de proyectos");
+               usuario.setHabilitado(true);
+               usuario.setNacimiento(LocalDate.of(2025, 6, 5));
+               usuario.setPassword(passwordEncoder.encode("lider1234"));
+               usuario.setProfesion("Lider de gerencia");
+               usuario.setRol(RolesEnum.LIDER);
+
+               usuarioRepository.save(usuario);
+           }
        };
     }
 }
