@@ -21,6 +21,6 @@ public class Interrupcion {
     private LocalDate fecha;
 
     @ManyToOne
-    @JoinColumn(name = "id_etapa")
-    private Etapa etapa;
+    @JoinColumn(name = "id_proyecto")
+    private Proyecto proyecto;
 }

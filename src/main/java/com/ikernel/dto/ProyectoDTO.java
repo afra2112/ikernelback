@@ -1,5 +1,8 @@
 package com.ikernel.dto;
 
+import com.ikernel.config.enums.EstadoProyectoEnum;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import lombok.Data;
 
 import java.time.LocalDate;
@@ -12,7 +15,11 @@ public class ProyectoDTO {
 
     private String nombre;
 
+    private String cliente;
+
     private String descripcion;
+
+    private String objetivos;
 
     private LocalDate fechaInicio;
 
@@ -21,6 +28,10 @@ public class ProyectoDTO {
     private String estado;
 
     private boolean habilitado = true;
+
+    private String prioridad;
+
+    private Long presupuesto;
 
     private Long idLider;
 

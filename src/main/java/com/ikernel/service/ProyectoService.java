@@ -3,6 +3,7 @@ package com.ikernel.service;
 import com.ikernel.dto.ProyectoDTO;
 import com.ikernel.entity.Proyecto;
 import com.ikernel.repository.ProyectoRepository;
+import com.ikernel.repository.UsuarioRepository;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -16,14 +17,21 @@ public class ProyectoService {
     ProyectoRepository proyectoRepository;
 
     @Autowired
+    UsuarioRepository usuarioRepository;
+
+    @Autowired
     ModelMapper modelMapper;
 
     public ProyectoDTO crearProyecto(ProyectoDTO proyectoDTO) {
-        Proyecto proyecto = proyectoRepository.save(modelMapper.map(proyectoDTO, Proyecto.class));
+        Proyecto proyecto = modelMapper.map(proyectoDTO, Proyecto.class);
+        proyecto.setLider(usuarioRepository.findById(proyectoDTO.getIdLider()).orElseThrow());
+        proyecto.setDesarrolladores(usuarioRepository.findAllById(proyectoDTO.getDesarrolladoresIds()));
+        proyectoRepository.save(proyecto);
+
         return modelMapper.map(proyecto, ProyectoDTO.class);
     }
 
-    public List<ProyectoDTO> listarProyectos() {
-        return proyectoRepository.findAll().stream().map(entity -> modelMapper.map(entity, ProyectoDTO.class)).toList();
+    public List<Proyecto> listarProyectos() {
+        return proyectoRepository.findAllByOrderByFechaInicioDesc();
     }
 }

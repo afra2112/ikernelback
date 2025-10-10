@@ -21,6 +21,8 @@ public class Usuario {
 
     private String email;
 
+    private String identificacion;
+
     private String password;
 
     private LocalDate nacimiento;
@@ -33,7 +35,7 @@ public class Usuario {
 
     private String direccion;
 
-    private boolean habilitado = true; //este campo no es el del soft delete si no el de ver si trabaja o no en la empresa
+    private boolean habilitado = true;
 
     @Enumerated(EnumType.STRING)
     private RolesEnum rol;

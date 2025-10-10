@@ -1,12 +1,10 @@
 package com.ikernel.entity;
 
 import com.ikernel.config.enums.EstadoProyectoEnum;
-import jakarta.annotation.Nullable;
 import jakarta.persistence.*;
 import lombok.Data;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.util.List;
 
 @Entity
@@ -20,7 +18,11 @@ public class Proyecto {
 
     private String nombre;
 
+    private String cliente;
+
     private String descripcion;
+
+    private String objetivos;
 
     private LocalDate fechaInicio;
 
@@ -31,9 +33,22 @@ public class Proyecto {
 
     private boolean habilitado = true;
 
+    private String prioridad;
+
+    private Long presupuesto;
+
     @ManyToOne
-    @JoinColumn(name = "id_usuario")
+    @JoinColumn(name = "id_lider")
     private Usuario lider;
+
+    @OneToMany(mappedBy = "proyecto", fetch = FetchType.EAGER)
+    private List<Etapa> etapas;
+
+    @OneToMany(mappedBy = "proyecto", fetch = FetchType.EAGER)
+    private List<Interrupcion> interrupciones;
+
+    @OneToMany(mappedBy = "proyecto", fetch = FetchType.EAGER)
+    private List<Actividad> actividades;
 
     @ManyToMany(mappedBy = "proyectos")
     private List<Usuario> desarrolladores;

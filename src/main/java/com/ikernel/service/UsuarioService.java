@@ -19,8 +19,8 @@ public class UsuarioService {
     @Autowired
     ModelMapper modelMapper;
 
-    public UsuarioDTO registrarUsuario(UsuarioDTO usuarioDTO) {
-        Usuario entity = userRepository.save(modelMapper.map(usuarioDTO, Usuario.class));
+    public UsuarioDTO registrarUsuario(Usuario usuario) {
+        Usuario entity = userRepository.save(usuario);
         return modelMapper.map(entity, UsuarioDTO.class);
     }
 

@@ -29,6 +29,6 @@ public class Etapa {
             joinColumns = @JoinColumn(name = "id_etapa"),
             inverseJoinColumns = @JoinColumn(name = "id_error")
     )
-    private List<Error> errores = new ArrayList<>();
+    private List<ErrorProyecto> errores = new ArrayList<>();
 
 }

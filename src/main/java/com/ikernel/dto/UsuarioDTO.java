@@ -20,6 +20,8 @@ public class UsuarioDTO {
 
     private String password;
 
+    private String identificacion;
+
     private LocalDate nacimiento;
 
     private String foto;
@@ -30,7 +32,7 @@ public class UsuarioDTO {
 
     private String direccion;
 
-    private boolean habilitado = true; //este campo no es el del soft delete si no el de ver si trabaja o no en la empresa
+    private boolean habilitado = true;
 
     private String rol;
 
