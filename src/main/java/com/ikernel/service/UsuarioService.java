@@ -3,18 +3,23 @@ package com.ikernel.service;
 import com.ikernel.config.enums.RolesEnum;
 import com.ikernel.dto.UsuarioDTO;
 import com.ikernel.entity.Usuario;
+import com.ikernel.repository.ProyectoRepository;
 import com.ikernel.repository.UsuarioRepository;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 public class UsuarioService {
 
     @Autowired
     UsuarioRepository userRepository;
+
+    @Autowired
+    ProyectoRepository proyectoRepository;
 
     @Autowired
     ModelMapper modelMapper;
@@ -32,5 +37,9 @@ public class UsuarioService {
     public List<UsuarioDTO> obtenerPorRol(RolesEnum rol){
         return userRepository.findByRolAndHabilitadoTrue(rol).stream().map(
                 usuario -> modelMapper.map(usuario, UsuarioDTO.class)).toList();
+    }
+
+    public List<UsuarioDTO> obtenerDesarrolladoresDisponibles(Long idProyecto){
+        return userRepository.obtenerDesarrolladoresDisponiblesEnProyecto(proyectoRepository.findById(idProyecto).orElseThrow()).stream().map(desarrollador -> modelMapper.map(desarrollador, UsuarioDTO.class)).collect(Collectors.toList());
     }
 }

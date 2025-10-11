@@ -40,11 +40,6 @@ public class Usuario {
     @Enumerated(EnumType.STRING)
     private RolesEnum rol;
 
-    @ManyToMany
-    @JoinTable(
-            name = "usuarios_proyectos",
-            joinColumns = @JoinColumn(name = "id_usuario"),
-            inverseJoinColumns = @JoinColumn(name = "id_proyecto")
-    )
+    @ManyToMany(mappedBy = "desarrolladores")
     private List<Proyecto> proyectos;
 }

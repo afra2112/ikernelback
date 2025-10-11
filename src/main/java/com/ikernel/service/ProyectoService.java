@@ -2,6 +2,7 @@ package com.ikernel.service;
 
 import com.ikernel.dto.ProyectoDTO;
 import com.ikernel.entity.Proyecto;
+import com.ikernel.entity.Usuario;
 import com.ikernel.repository.ProyectoRepository;
 import com.ikernel.repository.UsuarioRepository;
 import org.modelmapper.ModelMapper;
@@ -9,6 +10,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 public class ProyectoService {
@@ -31,7 +33,17 @@ public class ProyectoService {
         return modelMapper.map(proyecto, ProyectoDTO.class);
     }
 
-    public List<Proyecto> listarProyectos() {
-        return proyectoRepository.findAllByOrderByFechaInicioDesc();
+    public List<ProyectoDTO> listarProyectos() {
+        return proyectoRepository.findAllByOrderByFechaInicioDesc().stream().map(proyecto -> modelMapper.map(proyecto, ProyectoDTO.class)).collect(Collectors.toList());
+    }
+
+    public void asignarDesarrolladores(Long idProyecto, List<Long> idsDesarrolladores) {
+        Proyecto proyecto = proyectoRepository.findById(idProyecto).orElseThrow();
+        List<Usuario> nuevosDesarrolladores = usuarioRepository.findAllById(idsDesarrolladores);
+
+        proyecto.getDesarrolladores().addAll(nuevosDesarrolladores);
+
+        proyectoRepository.save(proyecto);
+        System.out.println("salio de el servicio. proyecto: " + idProyecto + ". desarrolladores: " + idsDesarrolladores);
     }
 }

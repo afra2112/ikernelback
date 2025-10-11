@@ -97,6 +97,11 @@ public class UsuarioController {
         return ResponseEntity.ok(usuarioService.obtenerPorRol(RolesEnum.DESARROLLADOR));
     }
 
+    @GetMapping("/desarrolladores-disponibles/{idProyecto}")
+    public ResponseEntity<List<UsuarioDTO>> obtenerDesarrolladoresDisponibles(@PathVariable Long idProyecto) {
+        return ResponseEntity.ok(usuarioService.obtenerDesarrolladoresDisponibles(idProyecto));
+    }
+
     @GetMapping("/{idUsuario}")
     public ResponseEntity<Usuario> obtenerCorreosPapelera(@PathVariable Long idUsuario) {
         return ResponseEntity.ok(usuarioRepository.findById(idUsuario).orElseThrow());
