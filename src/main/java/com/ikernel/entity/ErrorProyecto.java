@@ -32,6 +32,7 @@ public class ErrorProyecto {
     @JoinColumn(name = "id_usuario")
     private Usuario desarrolladorReporta;
 
-    @ManyToMany(mappedBy = "errores")
-    private List<Etapa> etapas = new ArrayList<>();
+    @ManyToOne
+    @JoinColumn(name = "id_actividad")
+    private Actividad actividad;
 }

@@ -4,6 +4,8 @@ import com.ikernel.config.enums.UrgenciaActividadEnum;
 import jakarta.persistence.*;
 import lombok.Data;
 
+import java.util.List;
+
 @Entity
 @Data
 @Table(name = "actividades")
@@ -23,10 +25,20 @@ public class Actividad {
     private String estado; //esta debe ser en % siendo 0 sin empezar y 100 finalizada
 
     @ManyToOne
+    @JoinColumn(name = "id_etapa")
+    private Etapa etapa;
+
+    @ManyToOne
     @JoinColumn(name = "id_desarrollador")
     private Usuario desarrollador;
 
     @ManyToOne
     @JoinColumn(name = "id_proyecto")
     private Proyecto proyecto;
+
+    @OneToMany(mappedBy = "actividad")
+    private List<ErrorProyecto> erroresProyectos;
+
+    @OneToMany(mappedBy = "actividad")
+    private List<Interrupcion> interrupciones;
 }

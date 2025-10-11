@@ -19,16 +19,12 @@ public class Etapa {
 
     private String descripcion;
 
+    private String estado = "Pendiente"; //Pendiente, En proceso, Finalizada
+
     @ManyToOne
     @JoinColumn(name = "id_proyecto")
     private Proyecto proyecto;
 
-    @ManyToMany
-    @JoinTable(
-            name = "etapas_errores",
-            joinColumns = @JoinColumn(name = "id_etapa"),
-            inverseJoinColumns = @JoinColumn(name = "id_error")
-    )
-    private List<ErrorProyecto> errores = new ArrayList<>();
-
+    @OneToMany(mappedBy = "etapa")
+    private List<Actividad> actividades;
 }

@@ -15,5 +15,5 @@ public class InterrupcionDTO {
 
     private LocalDate fecha;
 
-    private EtapaDTO etapa;
+    private ActividadDTO actividad;
 }

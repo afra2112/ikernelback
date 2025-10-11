@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/actividades")
+@RequestMapping("/api/proyectos/actividades")
 public class ActividadController {
 
     @Autowired
@@ -20,7 +20,7 @@ public class ActividadController {
         return ResponseEntity.ok(actividadService.listarTodas());
     }
 
-    @PostMapping("/nueva")
+    @PostMapping("/")
     public ResponseEntity<ActividadDTO> crearActividad(@RequestBody ActividadDTO actividadDTO) {
         return ResponseEntity.ok(actividadService.crearActividad(actividadDTO));
     }

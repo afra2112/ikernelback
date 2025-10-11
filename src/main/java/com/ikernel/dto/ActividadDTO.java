@@ -1,6 +1,9 @@
 package com.ikernel.dto;
 
+import com.ikernel.entity.*;
 import lombok.Data;
+
+import java.util.List;
 
 @Data
 public class ActividadDTO {
@@ -15,7 +18,13 @@ public class ActividadDTO {
 
     private String estado; //esta debe ser en % siendo 0 sin empezar y 100 finalizada
 
-    private Long idUsuarioDesarrollador;
+    private EtapaDTO etapa;
 
-    private Long idProyecto;
+    private UsuarioDTO desarrollador;
+
+    private Proyecto proyecto;
+
+    private List<ErrorProyectoDTO> erroresProyectos;
+
+    private List<InterrupcionDTO> interrupciones;
 }

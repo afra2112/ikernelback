@@ -50,7 +50,7 @@ public class Proyecto {
     @OneToMany(mappedBy = "proyecto", fetch = FetchType.EAGER)
     private List<Actividad> actividades;
 
-    @ManyToMany(fetch = FetchType.LAZY)
+    @ManyToMany
     @JoinTable(
             name = "proyectos_usuarios",
             joinColumns = @JoinColumn(name = "id_proyecto"),

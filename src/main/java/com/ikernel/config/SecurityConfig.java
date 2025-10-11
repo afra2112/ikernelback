@@ -24,9 +24,6 @@ public class SecurityConfig {
     @Autowired
     JwtFiltroAuth jwtFiltroAuth;
 
-    @Autowired
-    UserDetailServiceImplement userDetailServiceImplement;
-
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity) throws Exception {
         return httpSecurity
@@ -34,7 +31,7 @@ public class SecurityConfig {
                 .cors(Customizer.withDefaults())
                 .sessionManagement(sessionManagment -> sessionManagment.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> {
-                    auth.requestMatchers("/api/public/**").permitAll();
+                    auth.requestMatchers("/api/public/**", "/imagenes/**").permitAll();
                     auth.anyRequest().authenticated();
                 })
                 .addFilterBefore(jwtFiltroAuth, UsernamePasswordAuthenticationFilter.class)

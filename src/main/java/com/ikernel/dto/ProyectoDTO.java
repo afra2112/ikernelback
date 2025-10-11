@@ -1,5 +1,6 @@
 package com.ikernel.dto;
 
+import com.ikernel.entity.Actividad;
 import lombok.Data;
 
 import java.time.LocalDate;
@@ -35,4 +36,8 @@ public class ProyectoDTO {
     private List<Long> desarrolladoresIds;
 
     private List<UsuarioDTO> desarrolladores;
+
+    private List<EtapaDTO> etapas;
+
+    private List<ActividadDTO> actividades;
 }
