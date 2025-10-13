@@ -34,12 +34,28 @@ public class UsuarioService {
         return modelMapper.map(entity, UsuarioDTO.class);
     }
 
-    public List<UsuarioDTO> obtenerPorRol(RolesEnum rol){
+    public List<UsuarioDTO> obtenerPorRolYHabilitado(RolesEnum rol){
         return userRepository.findByRolAndHabilitadoTrue(rol).stream().map(
+                usuario -> modelMapper.map(usuario, UsuarioDTO.class)).toList();
+    }
+
+    public List<UsuarioDTO> obtenerPorRol(RolesEnum rol){
+        return userRepository.findByRol(rol).stream().map(
                 usuario -> modelMapper.map(usuario, UsuarioDTO.class)).toList();
     }
 
     public List<UsuarioDTO> obtenerDesarrolladoresDisponibles(Long idProyecto){
         return userRepository.obtenerDesarrolladoresDisponiblesEnProyecto(proyectoRepository.findById(idProyecto).orElseThrow()).stream().map(desarrollador -> modelMapper.map(desarrollador, UsuarioDTO.class)).collect(Collectors.toList());
+    }
+
+    public UsuarioDTO habilitarDesarrollador(Long idDesarrollador, boolean habilitar){
+        Usuario usuario = userRepository.findById(idDesarrollador).orElseThrow();
+        if(habilitar){
+            usuario.setHabilitado(true);
+        }
+        if (!habilitar) {
+            usuario.setHabilitado(false);
+        }
+        return modelMapper.map(userRepository.save(usuario), UsuarioDTO.class);
     }
 }

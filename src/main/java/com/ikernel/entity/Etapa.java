@@ -25,6 +25,6 @@ public class Etapa {
     @JoinColumn(name = "id_proyecto")
     private Proyecto proyecto;
 
-    @OneToMany(mappedBy = "etapa")
+    @OneToMany(mappedBy = "etapa", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<Actividad> actividades;
 }

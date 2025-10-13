@@ -62,8 +62,8 @@ public class UsuarioController {
             @RequestParam("rol") String rol,
             @RequestParam("email") String email,
             @RequestParam("telefono") String telefono,
-            @RequestParam("proyectoId") String proyectoId,
-            @RequestParam("foto") MultipartFile foto
+            @RequestParam(value = "proyectoId", required = false) String proyectoId,
+            @RequestParam(value = "foto", required = false) MultipartFile foto
     ) throws IOException {
         Usuario usuario = new Usuario();
 
@@ -81,12 +81,14 @@ public class UsuarioController {
         usuario.setEspecialidad(especialidad);
         usuario.setPassword(passwordEncoder.encode(password));
 
-        String nombreArchivo = UUID.randomUUID().toString() + "_" + foto.getOriginalFilename();
-        Path rutaFoto = Paths.get("imagenes").resolve(nombreArchivo);
+        if (foto != null){
+            String nombreArchivo = UUID.randomUUID().toString() + "_" + foto.getOriginalFilename();
+            Path rutaFoto = Paths.get("imagenes").resolve(nombreArchivo);
 
-        Files.copy(foto.getInputStream(), rutaFoto, StandardCopyOption.REPLACE_EXISTING);
+            Files.copy(foto.getInputStream(), rutaFoto, StandardCopyOption.REPLACE_EXISTING);
 
-        usuario.setFoto(nombreArchivo);
+            usuario.setFoto(nombreArchivo);
+        }
 
         emailService.enviarCorreoPqrs(nombre, email, telefono, "Bienvenido a tu nueva empresa.", "Tus credenciales de acceso a la plataforma son: Email: "+email+". Constrasena: "+password+".");
         return ResponseEntity.ok(usuarioService.registrarUsuario(usuario));
@@ -94,12 +96,22 @@ public class UsuarioController {
 
     @GetMapping("/desarrolladores")
     public ResponseEntity<List<UsuarioDTO>> obtenerDesarrolladores() {
+        return ResponseEntity.ok(usuarioService.obtenerPorRolYHabilitado(RolesEnum.DESARROLLADOR));
+    }
+
+    @GetMapping("/desarrolladores/todos")
+    public ResponseEntity<List<UsuarioDTO>> obtenerDesarrolladoresTodos() {
         return ResponseEntity.ok(usuarioService.obtenerPorRol(RolesEnum.DESARROLLADOR));
     }
 
     @GetMapping("/desarrolladores-disponibles/{idProyecto}")
     public ResponseEntity<List<UsuarioDTO>> obtenerDesarrolladoresDisponibles(@PathVariable Long idProyecto) {
         return ResponseEntity.ok(usuarioService.obtenerDesarrolladoresDisponibles(idProyecto));
+    }
+
+    @PatchMapping("/desarrolladores/habilitar/{idDesarrollador}")
+    public ResponseEntity<UsuarioDTO> deshabilitarDesarrollador(@PathVariable Long idDesarrollador, @RequestParam boolean habilitar) {
+        return ResponseEntity.ok(usuarioService.habilitarDesarrollador(idDesarrollador, habilitar));
     }
 
     @GetMapping("/{idUsuario}")

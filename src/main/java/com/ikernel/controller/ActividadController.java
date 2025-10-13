@@ -22,6 +22,7 @@ public class ActividadController {
 
     @PostMapping("/")
     public ResponseEntity<ActividadDTO> crearActividad(@RequestBody ActividadDTO actividadDTO) {
+        System.out.println(actividadDTO);
         return ResponseEntity.ok(actividadService.crearActividad(actividadDTO));
     }
 }

@@ -1,7 +1,5 @@
 package com.ikernel.dto;
 
-import com.ikernel.entity.Actividad;
-import com.ikernel.entity.Proyecto;
 import lombok.Data;
 
 import java.util.List;

@@ -68,6 +68,6 @@ public class EmailService {
     }
 
     public List<String> obtenerCorreosCoordinadores(){
-        return usuarioRepository.findByRolAndHabilitadoTrue(RolesEnum.COORDINADOR).stream().map(Usuario::getEmail).toList();
+        return usuarioRepository.findByRol(RolesEnum.COORDINADOR).stream().map(Usuario::getEmail).toList();
     }
 }

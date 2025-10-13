@@ -25,16 +25,12 @@ public class Actividad {
     private String estado; //esta debe ser en % siendo 0 sin empezar y 100 finalizada
 
     @ManyToOne
-    @JoinColumn(name = "id_etapa")
-    private Etapa etapa;
-
-    @ManyToOne
     @JoinColumn(name = "id_desarrollador")
     private Usuario desarrollador;
 
     @ManyToOne
-    @JoinColumn(name = "id_proyecto")
-    private Proyecto proyecto;
+    @JoinColumn(name = "id_etapa")
+    private Etapa etapa;
 
     @OneToMany(mappedBy = "actividad")
     private List<ErrorProyecto> erroresProyectos;

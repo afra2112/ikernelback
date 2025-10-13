@@ -41,14 +41,8 @@ public class Proyecto {
     @JoinColumn(name = "id_lider")
     private Usuario lider;
 
-    @OneToMany(mappedBy = "proyecto", fetch = FetchType.EAGER)
+    @OneToMany(mappedBy = "proyecto", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<Etapa> etapas;
-
-    @OneToMany(mappedBy = "proyecto", fetch = FetchType.EAGER)
-    private List<Interrupcion> interrupciones;
-
-    @OneToMany(mappedBy = "proyecto", fetch = FetchType.EAGER)
-    private List<Actividad> actividades;
 
     @ManyToMany
     @JoinTable(

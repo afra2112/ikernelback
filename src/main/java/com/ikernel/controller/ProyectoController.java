@@ -20,12 +20,6 @@ public class ProyectoController {
     @Autowired
     ProyectoService proyectoService;
 
-    @Autowired
-    ProyectoRepository proyectoRepository;
-
-    @Autowired
-    ModelMapper modelMapper;
-
     @GetMapping("/")
     public ResponseEntity<List<ProyectoDTO>> obtenerTodos() {
         return ResponseEntity.ok(proyectoService.listarProyectos());
@@ -33,11 +27,11 @@ public class ProyectoController {
 
     @GetMapping("/{idProyecto}")
     public ResponseEntity<ProyectoDTO> obtenerDetalle(@PathVariable Long idProyecto) {
-        return ResponseEntity.ok(modelMapper.map(proyectoRepository.findById(idProyecto).orElseThrow(), ProyectoDTO.class));
+        return ResponseEntity.ok(proyectoService.cargarDetalleProyecto(idProyecto));
     }
 
     @PostMapping("/nuevo")
-    public ResponseEntity<ProyectoDTO> crearActividad(@RequestBody ProyectoDTO proyectoDTO) {
+    public ResponseEntity<ProyectoDTO> crearProyecto(@RequestBody ProyectoDTO proyectoDTO) {
         return ResponseEntity.ok(proyectoService.crearProyecto(proyectoDTO));
     }
 

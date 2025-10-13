@@ -38,6 +38,4 @@ public class ProyectoDTO {
     private List<UsuarioDTO> desarrolladores;
 
     private List<EtapaDTO> etapas;
-
-    private List<ActividadDTO> actividades;
 }

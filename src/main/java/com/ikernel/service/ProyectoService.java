@@ -33,6 +33,13 @@ public class ProyectoService {
         return modelMapper.map(proyecto, ProyectoDTO.class);
     }
 
+    public ProyectoDTO cargarDetalleProyecto(Long idProyecto) {
+        Proyecto proyecto = proyectoRepository.findById(idProyecto).orElseThrow();
+        //aqui simplemente obtengo el size de las actividades en cada etapa solo para forzar la carga de relaciones para que modelmapper las vea
+        proyecto.getEtapas().forEach(etapa -> etapa.getActividades().size());
+        return modelMapper.map(proyecto, ProyectoDTO.class);
+    }
+
     public List<ProyectoDTO> listarProyectos() {
         return proyectoRepository.findAllByOrderByFechaInicioDesc().stream().map(proyecto -> modelMapper.map(proyecto, ProyectoDTO.class)).collect(Collectors.toList());
     }
