@@ -32,6 +32,10 @@ public class ActividadService {
         return actividadRepository.findAll().stream().map(entity -> modelMapper.map(entity, ActividadDTO.class)).collect(Collectors.toList());
     }
 
+    public List<ActividadDTO> listarPorDesarrollador(Long idDesarrollador){
+        return actividadRepository.findByDesarrollador(usuarioRepository.findById(idDesarrollador).orElseThrow()).stream().map(actividad -> modelMapper.map(actividad, ActividadDTO.class)).collect(Collectors.toList());
+    }
+
     public ActividadDTO crearActividad(ActividadDTO actividadDTO){
         Actividad entidad = modelMapper.map(actividadDTO, Actividad.class);
         entidad.setDesarrollador(usuarioRepository.findById(actividadDTO.getDesarrollador().getIdUsuario()).orElseThrow());

@@ -1,6 +1,7 @@
 package com.ikernel.controller;
 
 import com.ikernel.config.enums.RolesEnum;
+import com.ikernel.dto.ActividadDTO;
 import com.ikernel.dto.ProyectoDTO;
 import com.ikernel.dto.UsuarioDTO;
 import com.ikernel.entity.Email;
